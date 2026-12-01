@@ -1,5 +1,5 @@
 import type { ChangeEvent } from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { PackageSearch, Search } from 'lucide-react';
 
@@ -75,6 +75,60 @@ const ProductsListPage = () => {
         .querySelector(`[data-product-scroll-id="${scrollId}"]`)
         ?.scrollIntoView({ block: 'center' });
     }
+  }, []);
+
+  useLayoutEffect(() => {
+    const savedId = localStorage.getItem(SCROLL_PRODUCT_LIST);
+    if (!savedId) return;
+
+    let stopped = false;
+    let rafId = 0;
+    let stableFrames = 0;
+    let lastHeight = -1;
+
+    const stop = () => {
+      if (stopped) return;
+      stopped = true;
+      cancelAnimationFrame(rafId);
+    };
+
+    const tick = () => {
+      if (stopped) return;
+
+      const anchor = document.querySelector<HTMLElement>(
+        `[data-product-id="${savedId}"]`,
+      );
+
+      if (anchor && Math.abs(anchor.getBoundingClientRect().top) > 1) {
+        // якорь есть, но съехал — вернуть наверх
+        anchor.scrollIntoView({
+          block: 'start',
+          behavior: 'instant' as ScrollBehavior,
+        });
+        stableFrames = 0;
+        lastHeight = -1;
+      } else {
+        const h = document.documentElement.scrollHeight;
+        if (h === lastHeight) {
+          stableFrames++;
+          // высота не меняется ~30 кадров (≈0.5с) и якорь на месте — готово
+          if (stableFrames > 30) return;
+        } else {
+          lastHeight = h;
+          stableFrames = 0;
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    tick();
+
+    ['wheel', 'touchstart', 'keydown'].forEach((e) =>
+      window.addEventListener(e, stop, { once: true, passive: true }),
+    );
+
+    return stop;
   }, []);
 
   return (
