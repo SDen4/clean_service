@@ -15,3 +15,6 @@ export enum PageKeys {
   callBack = 'call-back',
   visitedProducts = 'visited-products',
 }
+
+/** Id карточки для возврата в список товаров на нужную карточку */
+export const SCROLL_PRODUCT_LIST = 'SCROLL_PRODUCT_LIST';

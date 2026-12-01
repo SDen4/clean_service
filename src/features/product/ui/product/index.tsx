@@ -18,8 +18,16 @@ interface IProps extends Omit<ComponentProps<typeof Link>, 'to'> {
 export const Product = ({ ...props }: IProps) => {
   const listType = useLocalStorage(PRODUCT_LIST_TYPE, '');
   const isCard = listType === productListTypes.card;
+  const id =
+    props.product.id + props.product.categoryId + props.product.vendorCode;
 
   const ProductComponent = isCard ? ProductCard : ProductRow;
 
-  return <ProductComponent {...props} />;
+  return (
+    <ProductComponent
+      {...props}
+      data-product-scroll-id={id}
+      dataProductScrollId={id}
+    />
+  );
 };

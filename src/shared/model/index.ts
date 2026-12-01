@@ -1,7 +1,7 @@
 export { useTheme } from './hooks/use-theme';
 export { useScrolled } from './hooks/use-scrolled';
 
-export { PageKeys } from './constants';
+export { PageKeys, SCROLL_PRODUCT_LIST } from './constants';
 
 export * from './types';
 

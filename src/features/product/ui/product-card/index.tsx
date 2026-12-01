@@ -11,11 +11,18 @@ import { linkClassName } from '../../model/constants';
 interface IProps extends Omit<ComponentProps<typeof Link>, 'to'> {
   product: IOffer;
   to?: string;
+  dataProductScrollId: string;
 }
 
-export const ProductCard = ({ product, to, ...props }: IProps) => {
+export const ProductCard = ({
+  product,
+  to,
+  dataProductScrollId,
+  ...props
+}: IProps) => {
   return (
     <Link
+      dataProductScrollId={dataProductScrollId}
       className={`${linkClassName} max-w-[450px] flex-col w-full items-center justify-between gap-3 p-2 bg-slate-100 dark:bg-slate-200 h-[stretch]`}
       {...props}
       to={to || product.id}

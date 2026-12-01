@@ -1,5 +1,5 @@
 import type { ChangeEvent } from 'react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { PackageSearch, Search } from 'lucide-react';
 
@@ -19,6 +19,7 @@ import { ProductListWrapper } from '@/entities/product';
 import { Title } from '@/entities/product-list';
 import { PriceInfoText } from '@/entities/text';
 
+import { SCROLL_PRODUCT_LIST } from '@/shared/model';
 import {
   Badge,
   Input,
@@ -66,6 +67,15 @@ const ProductsListPage = () => {
         .includes(searchValue.toLowerCase()),
     )
     .sort(sortProductsByPrice(sort));
+
+  useEffect(() => {
+    const scrollId = localStorage.getItem(SCROLL_PRODUCT_LIST);
+    if (scrollId) {
+      document
+        .querySelector(`[data-product-scroll-id="${scrollId}"]`)
+        ?.scrollIntoView({ block: 'center' });
+    }
+  }, []);
 
   return (
     <>
