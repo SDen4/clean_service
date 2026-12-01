@@ -1,4 +1,4 @@
-const CACHE_NAME = `app-shell-mwp6w8uo`;
+const CACHE_NAME = `app-shell-mx4uzspj`;
 
 const BASE = '/clean_service/';
 const OFFLINE_URL = `${BASE}offline.html`;

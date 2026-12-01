@@ -1,0 +1,1 @@
+import{n as e,r as t}from"./rolldown-runtime-BrVfq_k5.js";import{r as n}from"./vendor-BECmo4kD.js";import{n as r}from"./vendor-CdRanpjG.js";import{o as i,r as a,s as o}from"./vendor-BV5rM0ja.js";function s(e){return c.createElement(a,{flushSync:l.flushSync,...e})}var c,l;function u(){return(u=e((()=>{o(),c=t(n(),1),l=t(r(),1),n(),n(),r(),i()})))()}export{u as n,s as t};
