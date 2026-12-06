@@ -94,12 +94,12 @@ const ProductPage = () => {
               ) : null}
 
               <div className="flex justify-between flex-wrap items-end w-full gap-2">
-                {product?.price ? (
+                {!!product?.price && (
                   <div>
                     <span>Цена</span>
                     <h6>{formatNumbers(product.price)}&nbsp;руб.</h6>
                   </div>
-                ) : null}
+                )}
 
                 <ProductQuestionButton product={product} />
               </div>
