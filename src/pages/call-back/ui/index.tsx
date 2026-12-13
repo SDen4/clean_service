@@ -1,4 +1,4 @@
-import type { ChangeEvent } from 'react';
+import type { SubmitEvent } from 'react';
 import { useState } from 'react';
 import { MailCheck, MailWarning, Send, TriangleAlert } from 'lucide-react';
 import { toast } from 'sonner';
@@ -32,7 +32,7 @@ const CallBackPage = () => {
 
   const time = useLocalStorage(storageKey, emptyLocalstorageData);
 
-  const sendMessage = async (e: ChangeEvent<HTMLFormElement>) => {
+  const sendMessage = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     localStorage.setItem(storageKey, emptyLocalstorageData);
@@ -137,7 +137,11 @@ const CallBackPage = () => {
             </span>
 
             <div className="flex gap-5 ml-auto">
-              <ResetFormBtn setValues={setValues} setErrors={setErrors} />
+              <ResetFormBtn
+                setValues={setValues}
+                setErrors={setErrors}
+                isDisabled={isPending}
+              />
 
               {time === emptyLocalstorageData ? (
                 <Button type="submit" disabled={isPending}>
